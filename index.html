@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e8">
+  <meta name="color-scheme" content="light">
+  <title>无糖可口可乐 · 自在时刻档案馆</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell" id="appShell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <span class="brand-symbol" aria-hidden="true">C</span>
+        <span class="brand-name">无糖可口可乐</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-slogan">自在畅爽我选无糖</span>
+      </div>
+      <div class="year-stamp"><strong>2026</strong><span>YEAR IN MOMENTS</span></div>
+    </header>
+
+    <section class="screen home-screen" id="homeScreen" aria-labelledby="homeTitle">
+      <div class="hero-art">
+        <img src="assets/archive-red-orbit-art.jpg" alt="红色与乳白色轨道交错的抽象年度档案视觉">
+        <div class="hero-art-shade" aria-hidden="true"></div>
+        <div class="hero-art-top"><span>COCA-COLA ZERO SUGAR</span><span>EDITION · 2026</span></div>
+        <div class="hero-art-bottom"><span>THE MOMENT<br>ARCHIVE</span><span class="hero-orbit-mark">NO.<b>01</b> <i>—</i> 03</span></div>
+        <span class="hero-art-seal" aria-hidden="true">A YEAR<br>OF YOUR<br>OWN PACE</span>
+      </div>
+
+      <div class="home-copy">
+        <p class="eyebrow"><span class="red-pip"></span> 年末特别企划 <span class="eyebrow-slash">/</span> 只收录自在</p>
+        <h1 id="homeTitle">给自在时刻<br><em>留一个位置。</em></h1>
+        <p class="home-intro">不用总结整年。玩一局泡泡节拍，<br>挑三个记忆词，把小小的快乐认真存档。</p>
+        <div class="home-stats" aria-label="档案馆体验介绍">
+          <div><b>03</b><span>生活场景</span></div>
+          <div><b>20<span class="stat-unit">秒</span></b><span>泡泡节拍</span></div>
+          <div><b>01</b><span>专属档案册</span></div>
+        </div>
+        <button class="primary-button" id="enterStudioButton" type="button">
+          <span id="enterStudioLabel">开始收集时刻</span><span class="button-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="home-book-link" id="homeBookButton" type="button" hidden>打开我的档案册 <span id="homeBookCount">0</span></button>
+        <p class="home-footnote">慢一点也没关系。先从此刻开始。</p>
+      </div>
+    </section>
+
+    <section class="screen studio-screen" id="studioScreen" hidden aria-labelledby="studioTitle">
+      <div class="screen-toolbar">
+        <button class="back-button" id="studioBackButton" type="button"><span aria-hidden="true">←</span> 回到首页</button>
+        <span class="toolbar-progress">已收集 <b id="studioEntryCount">0</b> <i>/ 03</i></span>
+        <button class="top-book-button" id="studioBookButton" type="button">我的档案 <b id="studioBookCount">0</b></button>
+      </div>
+
+      <div class="studio-intro">
+        <p class="step-label"><b>01</b><span>CHOOSE YOUR MOMENT</span></p>
+        <h2 id="studioTitle">今天想存下<br><em>哪一刻？</em></h2>
+        <p>从一个真实的小场景开始，慢慢拼出你的年末回忆。</p>
+      </div>
+
+      <div class="scene-selector" role="group" aria-label="选择生活场景">
+        <button class="scene-tab is-active" type="button" data-scene="treat" aria-pressed="true">
+          <span class="scene-tab-num">01</span><strong>年末犒劳</strong><small>给自己留白</small>
+        </button>
+        <button class="scene-tab" type="button" data-scene="gather" aria-pressed="false">
+          <span class="scene-tab-num">02</span><strong>美食聚餐</strong><small>围坐一桌</small>
+        </button>
+        <button class="scene-tab" type="button" data-scene="leisure" aria-pressed="false">
+          <span class="scene-tab-num">03</span><strong>健身休闲</strong><small>找到节奏</small>
+        </button>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-meta"><span>给自己的一个问题</span><span id="momentIndex">MOMENT 01</span></div>
+        <p id="scenePrompt">今年，留给自己的小小犒劳是什么？</p>
+      </div>
+
+      <section class="beat-panel" id="beatPanel" aria-labelledby="beatTitle" data-state="idle" data-scene="treat">
+        <div class="beat-panel-heading">
+          <div><p class="step-label"><b>02</b><span>20 SEC · BUBBLE BEAT</span></p><h3 id="beatTitle">跟着亮点，接住这一拍</h3></div>
+          <span class="tempo-chip" id="beatTempo">慢拍 · 71 BPM</span>
+        </div>
+        <div class="beat-scoreboard" aria-label="本局节拍数据">
+          <div class="beat-stat beat-stat-time"><b id="beatTime">20.0</b><small>剩余秒数</small></div>
+          <div class="beat-stat"><b id="beatScore">000</b><small>节拍分</small></div>
+          <div class="beat-stat"><b id="beatHits">00</b><small>点亮</small></div>
+          <div class="beat-stat"><b id="beatMisses">00</b><small>错过</small></div>
+        </div>
+        <div class="beat-arena" id="beatArena" data-state="idle">
+          <span class="beat-orbit beat-orbit-one" aria-hidden="true"></span>
+          <span class="beat-orbit beat-orbit-two" aria-hidden="true"></span>
+          <span class="beat-track" aria-hidden="true"></span>
+          <span class="beat-target" id="beatTarget" aria-hidden="true"><i></i></span>
+          <span class="beat-bubble" id="beatBubble" aria-hidden="true"></span>
+          <div class="beat-readout" aria-live="polite" aria-atomic="true">
+            <span id="beatReadoutKicker">20 SECONDS · YOUR OWN PACE</span>
+            <strong id="beatReadoutTitle">静候你的第一个拍点</strong>
+            <small id="beatReadoutCopy">亮点掠过中央时，轻点下方泡泡。</small>
+          </div>
+          <div class="beat-progress-track" aria-hidden="true"><span id="beatProgress"></span></div>
+        </div>
+        <button class="beat-tap-button" id="beatTapButton" type="button" disabled aria-label="点按以接住泡泡节拍">
+          <span class="beat-tap-orbit" aria-hidden="true"><i></i><i></i><i></i></span><span>点一下，接住亮点</span>
+        </button>
+        <div class="beat-controls">
+          <span id="beatHint" role="status" aria-live="polite">分数只记录本局互动，不代表产品效果。</span>
+          <div class="beat-control-buttons">
+            <button class="beat-quiet-button" id="beatSkipButton" type="button">略过节拍</button>
+            <button class="beat-quiet-button" id="beatPauseButton" type="button" hidden>暂停</button>
+            <button class="beat-start-button" id="beatStartButton" type="button">开始 20 秒</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="constellation-panel">
+        <div class="constellation-topline"><span>03 <i>／</i> 记忆星图 <small>MAKE IT YOURS</small></span><span id="wordCount">02 <b>/ 03</b></span></div>
+        <div class="orbit-stage" id="orbitStage" aria-label="已选择的记忆关键词">
+          <span class="orbit-line orbit-line-a" aria-hidden="true"></span>
+          <span class="orbit-line orbit-line-b" aria-hidden="true"></span>
+          <span class="orbit-center"><span>这一刻</span><b>✳</b></span>
+          <span class="orbit-node orbit-node-1" id="orbitNode1">松弛</span>
+          <span class="orbit-node orbit-node-2" id="orbitNode2">留白</span>
+          <span class="orbit-node orbit-node-3 is-empty" id="orbitNode3">＋</span>
+          <span class="orbit-index">MOMENT NO.<b id="orbitEntryNo">01</b></span>
+        </div>
+        <div class="word-heading"><div><p class="step-label"><b>03</b><span>THREE LITTLE WORDS</span></p><h3>点亮三个记忆泡泡</h3></div><span class="word-counter" id="wordCounter">2 / 3</span></div>
+        <div class="word-cloud" id="wordCloud" role="group" aria-label="选择记忆关键词"></div>
+        <label class="memory-label" for="memoryInput"><span>再留一句自己的话</span><small>选填 · 24 字以内</small></label>
+        <input class="memory-input" id="memoryInput" type="text" maxlength="24" placeholder="比如：把今晚的自在记下来" autocomplete="off">
+        <p class="input-warning" id="inputWarning" hidden>这句话含有不适合活动文案的表达，请换一种说法。</p>
+      </div>
+
+      <div class="studio-footer-actions">
+        <button class="primary-button" id="sealMomentButton" type="button"><span id="sealMomentLabel">完成节拍，或略过本局</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+        <p>由你决定保存或分享；这份档案只属于你。</p>
+      </div>
+    </section>
+
+    <section class="screen result-screen" id="resultScreen" hidden aria-labelledby="resultTitle">
+      <div class="screen-toolbar">
+        <button class="back-button" id="resultBackButton" type="button"><span aria-hidden="true">←</span> 继续创作</button>
+        <span class="toolbar-progress">MOMENT <b>COLLECTED</b></span>
+        <button class="top-book-button" id="resultBookButton" type="button">我的档案 <b id="resultBookCount">1</b></button>
+      </div>
+      <div class="result-intro">
+        <p class="step-label"><b>✳</b><span>THIS ONE IS YOURS</span></p>
+        <h2 id="resultTitle">一份自在时刻档案</h2>
+        <p id="resultSubtitle">把这份小小记忆，留在 2026。</p>
+      </div>
+      <div class="card-stage">
+        <div class="card-glow" aria-hidden="true"></div>
+        <img id="entryCardPreview" class="entry-card-preview" alt="生成的自在时刻档案卡">
+        <span class="card-counter" id="cardCounter">01 <i>/</i> 03</span>
+      </div>
+      <div class="result-word-row" id="resultWordRow"></div>
+      <div class="result-action-stack">
+        <button class="primary-button" id="postSingleButton" type="button"><span>把这一刻发成笔记</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+        <div class="secondary-actions">
+          <button class="secondary-button" id="addAnotherButton" type="button">再收录一刻 <span>＋</span></button>
+          <button class="secondary-button" id="saveEntryButton" type="button">保存这张卡 <span>↓</span></button>
+        </div>
+        <button class="text-link-button" id="openBookFromResult" type="button">看看我的年末档案册 <span>→</span></button>
+      </div>
+      <p class="action-status" id="resultStatus" role="status" aria-live="polite"></p>
+      <textarea class="note-preview" id="notePreview" readonly aria-label="发笔记预填文案" hidden></textarea>
+    </section>
+
+    <section class="screen book-screen" id="bookScreen" hidden aria-labelledby="bookTitle">
+      <div class="screen-toolbar">
+        <button class="back-button" id="bookBackButton" type="button"><span aria-hidden="true">←</span> 返回</button>
+        <span class="toolbar-progress">PERSONAL ARCHIVE</span>
+        <span class="top-book-count"><b id="bookHeaderCount">0</b> <i>/ 03</i></span>
+      </div>
+      <div class="book-intro">
+        <p class="step-label"><b>2026</b><span>YOUR MOMENTS, YOUR WAY</span></p>
+        <h2 id="bookTitle">年末档案册</h2>
+        <p id="bookDescription">每个小瞬间，都值得有自己的位置。</p>
+      </div>
+      <div class="book-cover-wrap">
+        <img id="bookCoverPreview" class="book-cover-preview" alt="年末档案册封面">
+        <span class="book-cover-flag">MOMENT ARCHIVE</span>
+      </div>
+      <div class="book-pages" id="bookPages" aria-label="已收录的时刻"></div>
+      <p class="local-storage-note">档案只保存在当前设备的小工具本地空间，不会云同步；卸载或清理数据可能移除。</p>
+      <div class="book-actions">
+        <button class="primary-button" id="postBookButton" type="button"><span>装订成一则多图笔记</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+        <button class="secondary-button" id="addAnotherFromBook" type="button">继续收录另一刻 <span>＋</span></button>
+        <button class="text-link-button" id="saveBookCoverButton" type="button">保存档案册封面 <span>↓</span></button>
+      </div>
+      <p class="action-status" id="bookStatus" role="status" aria-live="polite"></p>
+      <textarea class="note-preview" id="bookNotePreview" readonly aria-label="档案册笔记预填文案" hidden></textarea>
+    </section>
+
+    <footer class="global-footer">
+      <span>无糖可口可乐</span><span>自在畅爽我选无糖</span><span>2026 · 年度存档</span>
+    </footer>
+    <div class="prototype-ribbon">本地概念原型 · 官方素材待确认</div>
+    <canvas id="archiveCanvas" width="1080" height="1440" hidden></canvas>
+  </main>
+</body>
+</html>
